@@ -41,6 +41,15 @@ Version Control: Git, GitHub
 - **Accessibility is part of done:** one `h1` per page, labelled landmarks/dialogs, decorative icons `aria-hidden`, focus management for the menu/lightbox, translated alt text, external links with `rel="noopener noreferrer"`.
 - **Comments explain why, not what.** Use the existing section-comment style in CSS (`/* ——— Section ——— */`) and short JSDoc for exported components/helpers. Keep files organized by feature.
 - **Documentation changes belong in the same change.** Update `docs/`, `README.md` and this file whenever behavior, commands, paths or design tokens change. Start new specs/ADRs from `docs/specs/_template.md` and `docs/decisions/_template.md`.
+- **Every commit carries agent/model trailers.** Write a short imperative English subject, an optional body explaining the why, then a blank line and these two contiguous trailer lines:
+
+  ```text
+  Agent: DeepSeek Harness
+  Model: DeepSeek V4.1 Flash Max
+  ```
+
+  Keep attribution in commit metadata only — never in website content, message catalogues or application code. Preserve the trailers when amending, rebasing or cherry-picking; a blank line between them breaks Git's trailer block.
+
 - Run `pnpm format` before committing; Husky + lint-staged run Prettier on staged files.
 
 ### File map
